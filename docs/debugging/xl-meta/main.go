@@ -287,18 +287,18 @@ FLAGS:
 							if err != nil {
 								fmt.Println("MkdirAll:", filepath.Dir(fn), err)
 							}
-							err = os.WriteFile(fn+".json", []byte(filemap[file][name+".json"]), os.ModePerm)
+							err = os.WriteFile(fn+".json", []byte(filemap[file][name+".json"]), 0o644)
 							combineFiles[name] = append(combineFiles[name], fn)
 							if err != nil {
 								fmt.Println("WriteFile:", err)
 							}
-							err = os.WriteFile(filepath.Dir(fn)+"/filename.txt", []byte(file), os.ModePerm)
+							err = os.WriteFile(filepath.Dir(fn)+"/filename.txt", []byte(file), 0o644)
 							if err != nil {
 								fmt.Println("combine WriteFile:", err)
 							}
 						}
 					}
-					err = os.WriteFile(fn, data, os.ModePerm)
+					err = os.WriteFile(fn, data, 0o644)
 					if err != nil {
 						fmt.Println("WriteFile:", err)
 					}
@@ -447,19 +447,19 @@ FLAGS:
 						if err != nil {
 							fmt.Println("MkdirAll:", filepath.Dir(fn), err)
 						}
-						err = os.WriteFile(fn+".json", []byte(filemap[file][name+".json"]), os.ModePerm)
+						err = os.WriteFile(fn+".json", []byte(filemap[file][name+".json"]), 0o644)
 						combineFiles[name] = append(combineFiles[name], fn)
 						if err != nil {
 							fmt.Println("WriteFile:", err)
 						}
-						err = os.WriteFile(filepath.Dir(fn)+"/filename.txt", []byte(file), os.ModePerm)
+						err = os.WriteFile(filepath.Dir(fn)+"/filename.txt", []byte(file), 0o644)
 						if err != nil {
 							fmt.Println("combine WriteFile:", err)
 						}
 						fmt.Println("Remapped", partName, "to", fn)
 					}
 					delete(partDataToVerID, partName)
-					err := os.WriteFile(fn, data, os.ModePerm)
+					err := os.WriteFile(fn, data, 0o644)
 					if err != nil {
 						fmt.Println("WriteFile:", err)
 					}
@@ -1024,7 +1024,7 @@ func combine(files []string, out string) error {
 		out += ".complete"
 	}
 	m.mapped = m.mapped[:lastValid+1]
-	err = os.WriteFile(out, m.mapped, os.ModePerm)
+	err = os.WriteFile(out, m.mapped, 0o644)
 	if err != nil {
 		return err
 	}
@@ -1460,7 +1460,7 @@ func combineCrossVer(all map[string][]string, baseName string) error {
 			if err != nil {
 				return err
 			}
-			err = os.WriteFile(out, combined, os.ModePerm)
+			err = os.WriteFile(out, combined, 0o644)
 			if err != nil {
 				return err
 			}
