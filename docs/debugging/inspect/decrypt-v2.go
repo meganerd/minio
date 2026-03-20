@@ -76,7 +76,7 @@ func extractInspectV2(pks [][]byte, r io.Reader, extractDir string) error {
 		}
 
 		dst := filepath.Join(extractDir, stream.Name)
-		os.Mkdir(extractDir, 0o755)
+		os.Mkdir(extractDir, 0o750)
 		w, err := os.Create(dst)
 		if err != nil {
 			return fmt.Errorf("creating output file: %w", err)
