@@ -283,7 +283,7 @@ FLAGS:
 						f := filemap[file][name]
 						if f != "" {
 							fn = f + ".data"
-							err = os.MkdirAll(filepath.Dir(fn), os.ModePerm)
+							err = os.MkdirAll(filepath.Dir(fn), 0o750)
 							if err != nil {
 								fmt.Println("MkdirAll:", filepath.Dir(fn), err)
 							}
@@ -443,7 +443,7 @@ FLAGS:
 					fn := fmt.Sprintf("%s-%s.data", file, name)
 					if f != "" {
 						fn = f + ".data"
-						err := os.MkdirAll(filepath.Dir(fn), os.ModePerm)
+						err := os.MkdirAll(filepath.Dir(fn), 0o750)
 						if err != nil {
 							fmt.Println("MkdirAll:", filepath.Dir(fn), err)
 						}
@@ -1456,7 +1456,7 @@ func combineCrossVer(all map[string][]string, baseName string) error {
 			if missingAll == 0 {
 				exportedSizes[len(combined)] = true
 			}
-			err := os.MkdirAll(filepath.Dir(out), os.ModePerm)
+			err := os.MkdirAll(filepath.Dir(out), 0o750)
 			if err != nil {
 				return err
 			}
