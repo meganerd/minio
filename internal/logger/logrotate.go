@@ -207,7 +207,7 @@ func (w *Writer) rotate() error {
 
 // NewDir creates a new concurrency safe Writer which performs log rotation.
 func NewDir(opts Options) (io.WriteCloser, error) {
-	if err := os.MkdirAll(opts.Directory, os.ModePerm); err != nil {
+	if err := os.MkdirAll(opts.Directory, 0o750); err != nil {
 		return nil, fmt.Errorf("directory %v does not exist and could not be created: %w", opts.Directory, err)
 	}
 
@@ -235,5 +235,5 @@ func NewDir(opts Options) (io.WriteCloser, error) {
 }
 
 func newFile(path string) (*os.File, error) {
-	return os.OpenFile(path, os.O_WRONLY|os.O_TRUNC|os.O_CREATE|os.O_SYNC, 0o666)
+	return os.OpenFile(path, os.O_WRONLY|os.O_TRUNC|os.O_CREATE|os.O_SYNC, 0o600)
 }
